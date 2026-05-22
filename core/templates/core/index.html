@@ -1,0 +1,689 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Milind Mehta - Python & Django Developer | Full Stack Developer Portfolio">
+  <meta name="keywords" content="Milind Mehta, Python Developer, Django Developer, Full Stack Developer, Dhule, Maharashtra">
+  <meta name="author" content="Milind Mehta">
+  <meta property="og:title" content="Milind Mehta | Python & Django Developer">
+  <meta property="og:description" content="Computer Science undergraduate skilled in Python, Django, MySQL and Machine Learning. Seeking entry-level Python Developer role.">
+  <meta property="og:type" content="website">
+  <title>Milind Mehta | Python & Django Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<div id="scroll-progress"></div>
+
+<!-- Loading Screen -->
+<div id="loader">
+  <div class="loader-logo">MM</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- ══════════ NAVIGATION ══════════ -->
+<nav class="navbar" role="navigation">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;max-width:100%;padding:0 2rem;">
+    <a href="#hero" class="nav-logo">Milind<span>.</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certs</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="nav-cta btn">Hire Me</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-bg-gradient"></div>
+  <div class="container">
+    <div class="hero-grid">
+
+      <!-- Content -->
+      <div class="hero-content">
+        <div class="visitor-badge">
+          <i class="fas fa-eye"></i>
+          {{ visitor_count }}+ Visitors
+        </div>
+
+        <div class="hero-greeting">Hello, World!</div>
+
+        <h1 class="hero-name">Milind Mehta</h1>
+
+        <div class="hero-typed-wrapper">
+          <span style="color:var(--text-secondary)">I'm a </span>
+          <span class="typed-text" id="typed-text"></span><span class="typed-cursor">|</span>
+        </div>
+
+        <p class="hero-desc">
+          Computer Science undergraduate with practical experience in <strong style="color:var(--accent)">Python, Django</strong> and <strong style="color:var(--accent)">Machine Learning</strong>. Passionate about building clean, scalable web applications and AI-powered solutions. Based in Dhule, Maharashtra 🇮🇳
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">
+            <i class="fas fa-envelope"></i> Hire Me
+          </a>
+          <a href="{% static 'resume.pdf' %}" class="btn btn-outline" download="Milind_Mehta_Resume.pdf">
+            <i class="fas fa-download"></i> Resume
+          </a>
+          <a href="#projects" class="btn btn-ghost">
+            <i class="fas fa-code"></i> Projects
+          </a>
+        </div>
+
+        <div class="hero-socials">
+          <a href="https://github.com/Milinm1708" target="_blank" class="social-link" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/milinmehta0/" target="_blank" class="social-link" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="mailto:mehtamilin74@gmail.com" class="social-link" aria-label="Email">
+            <i class="fas fa-envelope"></i>
+          </a>
+          <a href="https://codeforces.com/profile/Milin_Mehta7" target="_blank" class="social-link" aria-label="Codeforces">
+            <i class="fas fa-trophy"></i>
+          </a>
+        </div>
+      </div>
+
+     <div class="hero-image-inner">
+  <img src="{% static 'images/profile.jpg.png' %}"
+       alt="Milind Mehta"
+       style="width:100%; height:100%;
+              object-fit:cover;
+              object-position:top;
+              border-radius:50%;">
+</div>
+          <div class="floating-icons">
+            <div class="float-icon"><i class="devicon-python-plain" style="color:#3776ab"></i></div>
+            <div class="float-icon"><i class="devicon-django-plain" style="color:#44b78b"></i></div>
+            <div class="float-icon"><i class="devicon-mysql-plain" style="color:#4479a1"></i></div>
+            <div class="float-icon"><i class="devicon-html5-plain" style="color:#e34f26"></i></div>
+            <div class="float-icon"><i class="devicon-github-original" style="color:#fff"></i></div>
+            <div class="float-icon"><i class="devicon-git-plain" style="color:#f05032"></i></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title fade-in">About Me</h2>
+    <div class="section-line fade-in"></div>
+    <p class="section-subtitle fade-in">Get to know the person behind the code</p>
+
+    <div class="about-grid">
+      <div class="about-image-col fade-in-left">
+        <div class="about-card-visual">
+          <div class="about-avatar">👨‍💻</div>
+          <div class="about-name-card">Milind Mehta</div>
+          <div class="about-role-card">// Python & Django Developer</div>
+          <div class="about-stats-mini">
+            <div class="stat-mini">
+              <span class="stat-mini-num" data-count="3" data-suffix="+">0+</span>
+              <span class="stat-mini-label">Projects</span>
+            </div>
+            <div class="stat-mini">
+              <span class="stat-mini-num" data-count="10" data-suffix="+">0+</span>
+              <span class="stat-mini-label">Skills</span>
+            </div>
+            <div class="stat-mini">
+              <span class="stat-mini-num" data-count="8" data-suffix=".15">0</span>
+              <span class="stat-mini-label">CGPA</span>
+            </div>
+            <div class="stat-mini">
+              <span class="stat-mini-num" data-count="100" data-suffix="%">0%</span>
+              <span class="stat-mini-label">Dedication</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content fade-in-right">
+        <p class="about-intro">
+          Hi! I'm <strong>Milind Mehta</strong>, a <strong>Computer Science undergraduate</strong> from <strong>Gangamai College of Engineering, Dhule, Maharashtra</strong> with a CGPA of <strong>8.15/10</strong>. I have practical experience in Python-based backend development and web application engineering.
+        </p>
+        <p class="about-intro" style="margin-top:1rem;">
+          I specialize in <strong>Django, SQL</strong>, and collaborating through <strong>Git & GitHub</strong>. I have a strong grasp of Object-Oriented Programming, with exposure to <strong>Machine Learning</strong> and Large Language Models fundamentals. I write clean, modular, and scalable code.
+        </p>
+        <p class="about-intro" style="margin-top:1rem;">
+          🎯 <strong>Career Goal:</strong> To start my career as a Software Developer in a reputed company where I can apply my knowledge of Python, Django, Machine Learning, and Web Development to build real-world applications.
+        </p>
+
+        <!-- Timeline -->
+        <div class="timeline" style="margin-top:2rem;">
+          <div class="timeline-item">
+            <div class="timeline-dot"><i class="fas fa-graduation-cap" style="font-size:0.65rem;"></i></div>
+            <div class="timeline-content">
+              <div class="timeline-year">Nov 2022 – Present</div>
+              <div class="timeline-title">B.E. Computer Science — Gangamai College of Engineering, Dhule</div>
+              <div class="timeline-desc">CGPA: 8.15/10 · Focusing on Python, Django, Machine Learning, and Web Development</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"><i class="fas fa-school" style="font-size:0.65rem;"></i></div>
+            <div class="timeline-content">
+              <div class="timeline-year">2021 – 2022</div>
+              <div class="timeline-title">HSC — Zulal Bhilajirao Patil College, Dhule</div>
+              <div class="timeline-desc">Higher Secondary Education completed from Dhule, Maharashtra</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"><i class="fas fa-robot" style="font-size:0.65rem;"></i></div>
+            <div class="timeline-content">
+              <div class="timeline-year">Sep 2025 – Oct 2025</div>
+              <div class="timeline-title">AI Intern (Hybrid) — Codec Technologies</div>
+              <div class="timeline-desc">Applied ML techniques — data preprocessing, feature engineering, model training with Python & scikit-learn. Implemented supervised & unsupervised learning algorithms.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"><i class="fas fa-rocket" style="font-size:0.65rem;"></i></div>
+            <div class="timeline-content">
+              <div class="timeline-year">2023 – 2025</div>
+              <div class="timeline-title">Projects & Certifications</div>
+              <div class="timeline-desc">Built Healthcare Chatbot, Spam Classifier, AI Chatbot. Earned Python Full Stack, SQL, and AI certifications.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem;">
+          <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Let's Connect</a>
+          <a href="#projects" class="btn btn-outline" style="margin-left:0.75rem;"><i class="fas fa-folder-open"></i> View Projects</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" style="margin-top:4rem;">
+      <div class="stat-card fade-in delay-1">
+        <div class="stat-number" data-count="3" data-suffix="+">0+</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+      <div class="stat-card fade-in delay-2">
+        <div class="stat-number" data-count="10" data-suffix="+">0+</div>
+        <div class="stat-label">Technologies</div>
+      </div>
+      <div class="stat-card fade-in delay-3">
+        <div class="stat-number" data-count="8" data-suffix=".15">0</div>
+        <div class="stat-label">CGPA Score</div>
+      </div>
+      <div class="stat-card fade-in delay-4">
+        <div class="stat-number" data-count="3" data-suffix="+">0+</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SKILLS ══════════ -->
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title fade-in">Tech Stack</h2>
+    <div class="section-line fade-in"></div>
+    <p class="section-subtitle fade-in">Technologies I work with to build amazing products</p>
+
+    <div class="skills-grid">
+      {% for skill in skills %}
+      <div class="skill-card fade-in">
+        <div class="skill-header">
+          <div class="skill-icon">
+            <i class="{{ skill.icon_class }} colored"></i>
+          </div>
+          <div>
+            <div class="skill-name">{{ skill.name }}</div>
+            <div class="skill-category-badge">{{ skill.get_category_display }}</div>
+          </div>
+        </div>
+        <div class="skill-bar-wrapper">
+          <div class="skill-bar">
+            <div class="skill-bar-fill" data-width="{{ skill.proficiency }}" style="width:0%"></div>
+          </div>
+          <span class="skill-percent">{{ skill.proficiency }}%</span>
+        </div>
+      </div>
+      {% empty %}
+      <!-- Fallback if DB empty -->
+      <div class="skill-card fade-in delay-1">
+        <div class="skill-header">
+          <div class="skill-icon"><i class="devicon-python-plain colored"></i></div>
+          <div><div class="skill-name">Python</div><div class="skill-category-badge">Backend</div></div>
+        </div>
+        <div class="skill-bar-wrapper">
+          <div class="skill-bar"><div class="skill-bar-fill" data-width="90" style="width:0%"></div></div>
+          <span class="skill-percent">90%</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in delay-2">
+        <div class="skill-header">
+          <div class="skill-icon"><i class="devicon-django-plain colored"></i></div>
+          <div><div class="skill-name">Django</div><div class="skill-category-badge">Backend</div></div>
+        </div>
+        <div class="skill-bar-wrapper">
+          <div class="skill-bar"><div class="skill-bar-fill" data-width="85" style="width:0%"></div></div>
+          <span class="skill-percent">85%</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in delay-3">
+        <div class="skill-header">
+          <div class="skill-icon"><i class="devicon-mysql-plain colored"></i></div>
+          <div><div class="skill-name">MySQL</div><div class="skill-category-badge">Database</div></div>
+        </div>
+        <div class="skill-bar-wrapper">
+          <div class="skill-bar"><div class="skill-bar-fill" data-width="80" style="width:0%"></div></div>
+          <span class="skill-percent">80%</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in delay-1">
+        <div class="skill-header">
+          <div class="skill-icon"><i class="devicon-html5-plain colored"></i></div>
+          <div><div class="skill-name">HTML</div><div class="skill-category-badge">Frontend</div></div>
+        </div>
+        <div class="skill-bar-wrapper">
+          <div class="skill-bar"><div class="skill-bar-fill" data-width="80" style="width:0%"></div></div>
+          <span class="skill-percent">80%</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in delay-2">
+        <div class="skill-header">
+          <div class="skill-icon"><i class="devicon-css3-plain colored"></i></div>
+          <div><div class="skill-name">CSS</div><div class="skill-category-badge">Frontend</div></div>
+        </div>
+        <div class="skill-bar-wrapper">
+          <div class="skill-bar"><div class="skill-bar-fill" data-width="70" style="width:0%"></div></div>
+          <span class="skill-percent">70%</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in delay-3">
+        <div class="skill-header">
+          <div class="skill-icon"><i class="devicon-javascript-plain colored"></i></div>
+          <div><div class="skill-name">JavaScript</div><div class="skill-category-badge">Frontend</div></div>
+        </div>
+        <div class="skill-bar-wrapper">
+          <div class="skill-bar"><div class="skill-bar-fill" data-width="80" style="width:0%"></div></div>
+          <span class="skill-percent">80%</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in delay-1">
+        <div class="skill-header">
+          <div class="skill-icon"><i class="devicon-git-plain colored"></i></div>
+          <div><div class="skill-name">Git</div><div class="skill-category-badge">Tools</div></div>
+        </div>
+        <div class="skill-bar-wrapper">
+          <div class="skill-bar"><div class="skill-bar-fill" data-width="80" style="width:0%"></div></div>
+          <span class="skill-percent">80%</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in delay-2">
+        <div class="skill-header">
+          <div class="skill-icon"><i class="devicon-github-original colored"></i></div>
+          <div><div class="skill-name">GitHub</div><div class="skill-category-badge">Tools</div></div>
+        </div>
+        <div class="skill-bar-wrapper">
+          <div class="skill-bar"><div class="skill-bar-fill" data-width="70" style="width:0%"></div></div>
+          <span class="skill-percent">70%</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROJECTS ══════════ -->
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title fade-in">Projects</h2>
+    <div class="section-line fade-in"></div>
+    <p class="section-subtitle fade-in">Real-world applications I've built with passion</p>
+
+    <div class="project-filters fade-in">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="python">Python</button>
+      <button class="filter-btn" data-filter="django">Django</button>
+      <button class="filter-btn" data-filter="aiml">AI/ML</button>
+    </div>
+
+    <div class="projects-grid">
+      {% for project in projects %}
+      <div class="project-card fade-in" data-category="{{ project.category }}" style="display:flex;">
+        <div class="project-image">
+          {% if project.image %}
+          <img data-src="{{ project.image.url }}" alt="{{ project.title }}" style="width:100%;height:100%;object-fit:cover;">
+          {% else %}
+          <div class="project-image-emoji">
+            {% if project.category == 'aiml' %}🤖
+            {% elif project.category == 'django' %}🌐
+            {% elif project.category == 'frontend' %}✨
+            {% else %}🐍{% endif %}
+          </div>
+          {% endif %}
+          <span class="project-category-tag">{{ project.get_category_display }}</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">{{ project.title }}</h3>
+          <p class="project-desc">{{ project.description }}</p>
+          <div class="tech-tags">
+            {% for tech in project.get_tech_list %}
+            <span class="tech-tag">{{ tech }}</span>
+            {% endfor %}
+          </div>
+          <div class="project-links">
+            {% if project.github_url %}
+            <a href="{{ project.github_url }}" target="_blank" class="btn btn-outline">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+            {% endif %}
+            {% if project.live_url %}
+            <a href="{{ project.live_url }}" target="_blank" class="btn btn-primary">
+              <i class="fas fa-external-link-alt"></i> Live Demo
+            </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <!-- Milind's real projects fallback -->
+      <div class="project-card fade-in delay-1" data-category="aiml" style="display:flex;">
+        <div class="project-image">
+          <div class="project-image-emoji">🏥</div>
+          <span class="project-category-tag">AI/ML</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">AI Healthcare Chatbot</h3>
+          <p class="project-desc">AI-based healthcare chatbot using Python and a medical dataset from Hugging Face to answer health-related queries. Implemented dataset-driven response matching with data cleaning and validation for improved accuracy.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Python</span><span class="tech-tag">NLP</span><span class="tech-tag">Hugging Face</span><span class="tech-tag">Pandas</span><span class="tech-tag">Django</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Milinm1708" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in delay-2" data-category="django" style="display:flex;">
+        <div class="project-image">
+          <div class="project-image-emoji">🏥</div>
+          <span class="project-category-tag">Django</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">Healthcare Chatbot Project</h3>
+          <p class="project-desc">Full-stack healthcare chatbot web application built with Django and MySQL. Features patient query resolution, symptom analysis, and a responsive frontend with HTML, CSS and JavaScript.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Django</span><span class="tech-tag">MySQL</span><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Milinm1708/Healthcare_Chatbot_Project" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in delay-3" data-category="django" style="display:flex;">
+        <div class="project-image">
+          <div class="project-image-emoji">📝</div>
+          <span class="project-category-tag">Django</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">Exam App Portal</h3>
+          <p class="project-desc">Full-featured online exam portal built with Django and MySQL. Supports student registration, exam scheduling, real-time quiz, result tracking and a clean admin dashboard for exam management.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Django</span><span class="tech-tag">MySQL</span><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Milinm1708/Exam_App_Portal" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in delay-1" data-category="aiml" style="display:flex;">
+        <div class="project-image">
+          <div class="project-image-emoji">📧</div>
+          <span class="project-category-tag">AI/ML</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">Spam Email Classifier</h3>
+          <p class="project-desc">ML model to classify emails as spam or non-spam using real-world datasets. Used TF-IDF vectorisation with Naive Bayes and SVM algorithms. Evaluated using accuracy, precision, and other classification metrics.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Python</span><span class="tech-tag">Pandas</span><span class="tech-tag">NumPy</span><span class="tech-tag">SVM</span><span class="tech-tag">scikit-learn</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Milinm1708" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in delay-2" data-category="python" style="display:flex;">
+        <div class="project-image">
+          <div class="project-image-emoji">🤖</div>
+          <span class="project-category-tag">Python</span>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">Customer Service Chatbot (NLP)</h3>
+          <p class="project-desc">Rule-based and NLP-driven customer service chatbot to automate query resolution. Used TF-IDF vectorisation and cosine similarity-matching to generate contextually relevant responses for real-world support scenarios.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Python</span><span class="tech-tag">NLP</span><span class="tech-tag">TF-IDF</span><span class="tech-tag">Cosine Similarity</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Milinm1708" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CERTIFICATES ══════════ -->
+<section id="certificates">
+  <div class="container">
+    <h2 class="section-title fade-in">Certifications</h2>
+    <div class="section-line fade-in"></div>
+    <p class="section-subtitle fade-in">Credentials that validate my expertise</p>
+
+    <div class="certificates-grid">
+      {% for cert in certificates %}
+      <div class="cert-card fade-in">
+        <div class="cert-image">
+          {% if cert.image %}
+          <img data-src="{{ cert.image.url }}" alt="{{ cert.title }}" style="width:100%;height:100%;object-fit:cover;">
+          {% else %}
+          <span style="position:relative;z-index:1;font-size:3.5rem;">🏆</span>
+          {% endif %}
+        </div>
+        <div class="cert-body">
+          <div class="cert-platform">{{ cert.platform }}</div>
+          <div class="cert-title">{{ cert.title }}</div>
+          {% if cert.certificate_url %}
+          <a href="{{ cert.certificate_url }}" target="_blank" class="btn btn-outline" style="font-size:0.8rem;padding:0.45rem 1rem;">
+            <i class="fas fa-external-link-alt"></i> View Certificate
+          </a>
+          {% endif %}
+        </div>
+      </div>
+      {% empty %}
+      <div class="cert-card fade-in delay-1">
+        <div class="cert-image"><span style="position:relative;z-index:1;font-size:3.5rem;">🐍</span></div>
+        <div class="cert-body">
+          <div class="cert-platform">Kiran Academy Pvt. Ltd.</div>
+          <div class="cert-title">Python Full Stack Development Certification</div>
+        </div>
+      </div>
+      <div class="cert-card fade-in delay-2">
+        <div class="cert-image"><span style="position:relative;z-index:1;font-size:3.5rem;">🗄️</span></div>
+        <div class="cert-body">
+          <div class="cert-platform">Khandesh IIT Pvt. Ltd.</div>
+          <div class="cert-title">SQL Certification</div>
+        </div>
+      </div>
+      <div class="cert-card fade-in delay-3">
+        <div class="cert-image"><span style="position:relative;z-index:1;font-size:3.5rem;">🤖</span></div>
+        <div class="cert-body">
+          <div class="cert-platform">Codec Technologies</div>
+          <div class="cert-title">Artificial Intelligence Internship Certificate</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title fade-in">Get In Touch</h2>
+    <div class="section-line fade-in"></div>
+    <p class="section-subtitle fade-in">Open to opportunities — let's build something great together!</p>
+
+    <div class="contact-grid">
+      <div class="contact-info fade-in-left">
+        <h3 class="contact-info-title">Let's Connect 🚀</h3>
+        <p class="contact-info-desc">
+          I'm actively seeking entry-level Python Developer / Software Developer roles. Whether it's a job offer, internship, project collaboration, or just a tech chat — my inbox is always open!
+        </p>
+
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-item-text">
+            <span>Email</span>
+            <strong>mehtamilin74@gmail.com</strong>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+          <div class="contact-item-text">
+            <span>Phone</span>
+            <strong>+91 9096547525</strong>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fab fa-linkedin-in"></i></div>
+          <div class="contact-item-text">
+            <span>LinkedIn</span>
+            <strong>linkedin.com/in/milinmehta0</strong>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fab fa-github"></i></div>
+          <div class="contact-item-text">
+            <span>GitHub</span>
+            <strong>github.com/Milinm1708</strong>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-item-text">
+            <span>Location</span>
+            <strong>Dhule, Maharashtra, India 🇮🇳</strong>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem;">
+          <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:1rem;">Find me on:</p>
+          <div style="display:flex;gap:0.75rem;">
+            <a href="https://github.com/Milinm1708" target="_blank" class="social-link"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/milinmehta0/" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+            <a href="mailto:mehtamilin74@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
+            <a href="https://codeforces.com/profile/Milin_Mehta7" target="_blank" class="social-link"><i class="fas fa-trophy"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-in-right">
+        <div class="contact-form-card">
+          <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:700;margin-bottom:1.5rem;color:var(--text-primary);">Send a Message</h3>
+          <form id="contact-form" novalidate>
+            {% csrf_token %}
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+              <div class="form-group">
+                <label class="form-label">Name</label>
+                <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" placeholder="your@email.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <input type="text" name="subject" class="form-control" placeholder="Job Offer / Project Inquiry" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea name="message" class="form-control" placeholder="Tell me about the opportunity..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">Milind Mehta</div>
+    <p class="footer-text">
+      Designed & Built with ❤️ by <a href="#hero">Milind Mehta</a> · Django + SQLite + Vanilla JS
+    </p>
+    <p class="footer-text" style="margin-top:0.5rem;font-size:0.8rem;">
+      © 2025 All Rights Reserved · Actively seeking opportunities 🚀
+    </p>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+<button id="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<button class="chatbot-toggle" id="chatbot-toggle" aria-label="Open AI Assistant">🤖</button>
+
+<div class="chatbot-window hidden" id="chatbot-window" role="dialog">
+  <div class="chatbot-header">
+    <div class="chatbot-avatar">🤖</div>
+    <div>
+      <div class="chatbot-name">Milind's AI Assistant</div>
+      <div class="chatbot-status"><span class="status-dot"></span> Online — Ask me anything!</div>
+    </div>
+    <button class="chatbot-close" id="chatbot-close">✕</button>
+  </div>
+  <div class="chatbot-messages" id="chatbot-messages"></div>
+  <div class="chatbot-suggestions">
+    <button class="chat-suggestion">Skills</button>
+    <button class="chat-suggestion">Projects</button>
+    <button class="chat-suggestion">Education</button>
+    <button class="chat-suggestion">Contact info</button>
+    <button class="chat-suggestion">Hire Milind</button>
+  </div>
+  <div class="chatbot-input-area">
+    <input type="text" class="chatbot-input" id="chatbot-input" placeholder="Ask about Milind...">
+    <button class="chatbot-send" id="chatbot-send"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
